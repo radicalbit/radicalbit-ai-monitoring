@@ -132,7 +132,7 @@ services:
       /bin/sh -c "
       /usr/bin/mc alias set myminio http://minio:9000 minio minio123;
       /usr/bin/mc mb myminio/test-bucket;
-      /usr/bin/mc policy set public myminio/test-bucket;
+      /usr/bin/mc anonymous set public myminio/test-bucket;
       exit 0;
       "
 
