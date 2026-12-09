@@ -55,7 +55,7 @@ services:
       k3s:
         condition: service_healthy
     healthcheck:
-      test: [ "CMD-SHELL", "curl -s http://localhost:9000/healthcheck" ]
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9000/healthcheck', timeout=4)" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -106,7 +106,7 @@ services:
         condition: service_healthy
 
   minio:
-    image: minio/minio
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
     ports:
       - "9090:9000"
       - "9091:9001"
@@ -124,7 +124,7 @@ services:
       retries: 2
 
   createbuckets:
-    image: minio/mc
+    image: pgsty/mc:RELEASE.2026-12-07T07-00-00Z
     depends_on:
       minio:
         condition: service_healthy
@@ -132,7 +132,7 @@ services:
       /bin/sh -c "
       /usr/bin/mc alias set myminio http://minio:9000 minio minio123;
       /usr/bin/mc mb myminio/test-bucket;
-      /usr/bin/mc policy set public myminio/test-bucket;
+      /usr/bin/mc anonymous set public myminio/test-bucket;
       exit 0;
       "
 
@@ -157,7 +157,7 @@ services:
 
   minio-mirror:
     profiles: ["init-data"]
-    image: minio/mc
+    image: pgsty/mc:RELEASE.2026-12-07T07-00-00Z
     depends_on:
       minio:
         condition: service_healthy
