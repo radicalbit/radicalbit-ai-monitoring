@@ -1,7 +1,8 @@
 from functools import lru_cache
 import logging
-from typing import Dict, List, Optional
+from typing import Dict, List, Literal, Optional
 
+from pydantic import BaseModel, ConfigDict, Field
 from pydantic_settings import BaseSettings
 
 
@@ -48,6 +49,18 @@ class S3Config(BaseSettings):
     s3_bucket_name: str = 'test-bucket'
 
 
+class SparkToleration(BaseModel):
+    """A Kubernetes pod toleration, with the pod spec's field names"""
+
+    model_config = ConfigDict(extra='forbid', populate_by_name=True)
+
+    key: Optional[str] = None
+    operator: Optional[Literal['Exists', 'Equal']] = None
+    value: Optional[str] = None
+    effect: Optional[Literal['NoSchedule', 'PreferNoSchedule', 'NoExecute']] = None
+    toleration_seconds: Optional[int] = Field(default=None, alias='tolerationSeconds')
+
+
 class SparkConfig(BaseSettings):
     spark_image: str = 'radicalbit/radicalbit-spark-py:latest'
     spark_image_pull_policy: str = 'IfNotPresent'
@@ -62,6 +75,13 @@ class SparkConfig(BaseSettings):
     )
     spark_namespace: str = 'spark'
     spark_service_account: str = 'spark'
+    # Scheduling of the Spark driver and executor pods, as JSON: node selectors are
+    # objects ('{"dedicated": "spark"}'), tolerations lists of pod spec tolerations.
+    # Empty: no constraint.
+    spark_driver_node_selector: Dict[str, str] = Field(default_factory=dict)
+    spark_driver_tolerations: List[SparkToleration] = Field(default_factory=list)
+    spark_executor_node_selector: Dict[str, str] = Field(default_factory=dict)
+    spark_executor_tolerations: List[SparkToleration] = Field(default_factory=list)
 
 
 class HealthCheckFilter(logging.Filter):

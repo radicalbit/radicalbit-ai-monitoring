@@ -52,6 +52,7 @@ from app.models.job_status import JobStatus
 from app.models.model_dto import ModelOut, ModelType
 from app.models.spark_app_config import get_spark_app_config
 from app.services.model_service import ModelService
+from app.services.spark_scheduling import spark_scheduling_arguments
 
 logger = logging.getLogger(get_config().log_config.logger_name)
 
@@ -693,4 +694,5 @@ class FileService:
                 max=Configuration.SPARK_ON_K8S_EXECUTOR_MAX_INSTANCES,
                 initial=Configuration.SPARK_ON_K8S_EXECUTOR_INITIAL_INSTANCES,
             ),
+            **spark_scheduling_arguments(spark_config),
         )

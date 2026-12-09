@@ -3,6 +3,7 @@ import logging
 from spark_on_k8s.client import SparkOnK8S
 
 from app.core.config.config import get_config
+from app.services.spark_scheduling import spark_scheduling_arguments
 
 logger = logging.getLogger(get_config().log_config.logger_name)
 
@@ -23,4 +24,5 @@ class SparkK8SService:
             service_account='spark',
             app_waiter='no_wait',
             image_pull_policy='IfNotPresent',
+            **spark_scheduling_arguments(get_config().spark_config),
         )
