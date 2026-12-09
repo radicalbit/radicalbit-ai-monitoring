@@ -149,3 +149,16 @@ If you need for some reasons to add annotations to driver and executor pods, you
 SPARK_ON_K8S_SPARK_DRIVER_ANNOTATIONS: '{"my.annotation/driver": "my-value"}'
 SPARK_ON_K8S_SPARK_EXECUTOR_ANNOTATIONS: '{"my.annotation/executor": "my-value"}'
 ```
+
+### Pods scheduling
+
+By default the driver and executor pods have no scheduling constraints. To run them on specific nodes, for instance tainted nodes reserved to Spark, you can set the following environment variables in the backend container, passing valid json as in the example (node selectors are objects, tolerations are lists of Kubernetes pod tolerations):
+
+```
+SPARK_DRIVER_NODE_SELECTOR: '{"dedicated": "spark"}'
+SPARK_DRIVER_TOLERATIONS: '[{"key": "dedicated", "operator": "Equal", "value": "spark", "effect": "NoSchedule"}]'
+SPARK_EXECUTOR_NODE_SELECTOR: '{"dedicated": "spark"}'
+SPARK_EXECUTOR_TOLERATIONS: '[{"key": "dedicated", "operator": "Equal", "value": "spark", "effect": "NoSchedule"}]'
+```
+
+The executor tolerations are applied through an executor pod template: for each job, a ConfigMap holding the template is created, mounted in the driver pod and deleted together with it. When set, they replace any template given with `SPARK_ON_K8S_EXECUTOR_POD_TEMPLATE_PATH`.
