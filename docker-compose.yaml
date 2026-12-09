@@ -55,7 +55,7 @@ services:
       k3s:
         condition: service_healthy
     healthcheck:
-      test: [ "CMD-SHELL", "curl -s http://localhost:9000/healthcheck" ]
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9000/healthcheck', timeout=4)" ]
       interval: 5s
       timeout: 5s
       retries: 5
