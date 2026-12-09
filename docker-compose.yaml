@@ -106,7 +106,7 @@ services:
         condition: service_healthy
 
   minio:
-    image: minio/minio
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
     ports:
       - "9090:9000"
       - "9091:9001"
@@ -124,7 +124,7 @@ services:
       retries: 2
 
   createbuckets:
-    image: minio/mc
+    image: pgsty/mc:RELEASE.2026-12-07T07-00-00Z
     depends_on:
       minio:
         condition: service_healthy
@@ -157,7 +157,7 @@ services:
 
   minio-mirror:
     profiles: ["init-data"]
-    image: minio/mc
+    image: pgsty/mc:RELEASE.2026-12-07T07-00-00Z
     depends_on:
       minio:
         condition: service_healthy
