@@ -296,6 +296,9 @@ class MetricsServiceTest(unittest.TestCase):
             job_status=reference_dataset.status,
             data_quality_data=reference_metrics.data_quality,
         )
+        # Older Spark results store 50% as 50.0.
+        assert res.data_quality.class_metrics[0].percentage == 0.5
+        assert res.data_quality.class_metrics_prediction[0].percentage == 0.5
 
     def test_get_empty_reference_data_quality_by_model_by_uuid(self):
         status = JobStatus.IMPORTING
@@ -507,7 +510,17 @@ class MetricsServiceTest(unittest.TestCase):
     def test_get_current_classification_data_quality_by_model_by_uuid(self):
         status = JobStatus.SUCCEEDED
         current_dataset = db_mock.get_sample_current_dataset(status=status.value)
-        current_metrics = db_mock.get_sample_current_metrics()
+        current_metrics = db_mock.get_sample_current_metrics(
+            data_quality={
+                'n_observations': 100,
+                'class_metrics': [{'name': 'A', 'count': 100, 'percentage': 1.0}],
+                'class_metrics_prediction': [
+                    {'name': 'A', 'count': 1, 'percentage': 0.01},
+                    {'name': 'B', 'count': 99, 'percentage': 0.99},
+                ],
+                'feature_metrics': [],
+            }
+        )
         model = db_mock.get_sample_model()
         self.model_service.get_model_by_uuid = MagicMock(return_value=model)
         self.current_dataset_dao.get_current_dataset_by_model_uuid = MagicMock(
@@ -531,6 +544,8 @@ class MetricsServiceTest(unittest.TestCase):
             job_status=current_dataset.status,
             data_quality_data=current_metrics.data_quality,
         )
+        assert res.data_quality.class_metrics[0].percentage == 1.0
+        assert res.data_quality.class_metrics_prediction[0].percentage == 0.01
 
     def test_get_empty_current_data_quality_by_model_by_uuid(self):
         status = JobStatus.IMPORTING

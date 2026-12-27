@@ -1,3 +1,5 @@
+import { MAX_DECIMAL_ROUND, NUMBER_FORMATTER_STYLE_ENUM, numberFormatter } from '@Src/constants';
+
 export const MODEL_TABS_ENUM = {
   OVERVIEW: 'overview',
   REFERENCE_DASHBOARD: 'reference_dashboard',
@@ -51,4 +53,15 @@ export const MODEL_QUALITY_FIELD = {
 export const TABLE_COLOR = {
   REFERENCE_COLUMN: '#d8d8e152',
   CURRENT_COLUMN: '#3695d921',
+};
+
+const supportPercentage = numberFormatter({
+  style: NUMBER_FORMATTER_STYLE_ENUM.PERCENT,
+  maximumSignificantDigits: MAX_DECIMAL_ROUND,
+});
+
+export const formatClassSupport = (count, ratio) => {
+  if (!Number.isFinite(count)) return '-';
+  const support = numberFormatter().format(count);
+  return Number.isFinite(ratio) ? `${support} (${supportPercentage.format(ratio)})` : support;
 };

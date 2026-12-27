@@ -1,6 +1,12 @@
 from typing import Dict, List, Optional
 
-from pydantic import BaseModel, ConfigDict, computed_field, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    ValidationInfo,
+    computed_field,
+    field_validator,
+)
 from pydantic.alias_generators import to_camel
 
 from app.models.exceptions import MetricsInternalError
@@ -118,23 +124,6 @@ class CategoricalFeatureMetrics(FeatureMetrics):
     )
 
 
-class ClassMetricsPercentage(BaseModel):
-    name: str
-    count: int
-    percentage: Optional[float] = None
-
-    @field_validator('percentage', mode='after')
-    @classmethod
-    def to_freq(cls, value: Optional[float]) -> Optional[float]:
-        if value:
-            return value / 100
-        return value
-
-    model_config = ConfigDict(
-        populate_by_name=True, alias_generator=to_camel, protected_namespaces=()
-    )
-
-
 class ClassMetrics(BaseModel):
     name: str
     count: int
@@ -147,9 +136,26 @@ class ClassMetrics(BaseModel):
 
 class ClassificationDataQuality(BaseModel):
     n_observations: int
-    class_metrics: List[ClassMetricsPercentage]
+    class_metrics: List[ClassMetrics]
     class_metrics_prediction: List[ClassMetrics]
     feature_metrics: List[NumericalFeatureMetrics | CategoricalFeatureMetrics]
+
+    @field_validator('class_metrics', 'class_metrics_prediction')
+    @classmethod
+    def normalize_percentages(
+        cls, metrics: List[ClassMetrics], info: ValidationInfo
+    ) -> List[ClassMetrics]:
+        # Older Spark jobs stored percentages on a 0-100 scale. Use the counts
+        # since a stored value of 1 could mean either 1% or 100%.
+        total = info.data.get('n_observations')
+        if not total:
+            return metrics
+        return [
+            metric.model_copy(update={'percentage': metric.count / total})
+            if metric.percentage is not None
+            else metric
+            for metric in metrics
+        ]
 
     model_config = ConfigDict(
         arbitrary_types_allowed=True,
