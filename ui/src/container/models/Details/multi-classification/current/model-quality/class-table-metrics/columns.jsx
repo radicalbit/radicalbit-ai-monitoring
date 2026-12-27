@@ -1,4 +1,4 @@
-import { TABLE_COLOR } from '@Container/models/Details/constants';
+import { TABLE_COLOR, formatClassSupport } from '@Container/models/Details/constants';
 import { numberFormatter } from '@Src/constants';
 import { Truncate } from '@radicalbit/radicalbit-design-system';
 
@@ -190,7 +190,7 @@ export default [
     width: '8rem',
     onCell: () => ({ style: { background: TABLE_COLOR.CURRENT_COLUMN } }),
     onHeaderCell: () => ({ style: { background: TABLE_COLOR.CURRENT_COLUMN } }),
-    render: ({ currentSupport, currentSupportPercent }) => `${numberFormatter().format(currentSupport)} (${numberFormatter().format(currentSupportPercent)}%)`,
+    render: ({ currentSupport, currentSupportPercent }) => formatClassSupport(currentSupport, currentSupportPercent),
   },
   {
     title: () => (
@@ -205,6 +205,6 @@ export default [
     width: '8rem',
     onCell: () => ({ style: { background: TABLE_COLOR.REFERENCE_COLUMN } }),
     onHeaderCell: () => ({ style: { background: TABLE_COLOR.REFERENCE_COLUMN } }),
-    render: ({ referenceSupport, referenceSupportPercent }) => `${numberFormatter().format(referenceSupport)} (${numberFormatter().format(referenceSupportPercent)}%)`,
+    render: ({ referenceSupport, referenceSupportPercent }) => formatClassSupport(referenceSupport, referenceSupportPercent),
   },
 ];

@@ -13,12 +13,12 @@ test_calculation_stats_res = {
 test_calculation_dq_res = {
     'n_observations': 10,
     'class_metrics': [
-        {'name': '0.0', 'count': 4, 'percentage': 40.0},
-        {'name': '1.0', 'count': 6, 'percentage': 60.0},
+        {'name': '0.0', 'count': 4, 'percentage': 0.4},
+        {'name': '1.0', 'count': 6, 'percentage': 0.6},
     ],
     'class_metrics_prediction': [
-        {'name': '0.0', 'count': 5, 'percentage': 50.0},
-        {'name': '1.0', 'count': 5, 'percentage': 50.0},
+        {'name': '0.0', 'count': 5, 'percentage': 0.5},
+        {'name': '1.0', 'count': 5, 'percentage': 0.5},
     ],
     'feature_metrics': [
         {
@@ -140,12 +140,12 @@ test_calculation_reference_joined_stats_res = {
 test_calculation_reference_joined_dq_res = {
     'n_observations': 238,
     'class_metrics': [
-        {'name': '0.0', 'count': 107, 'percentage': 44.957983193277315},
-        {'name': '1.0', 'count': 131, 'percentage': 55.04201680672269},
+        {'name': '0.0', 'count': 107, 'percentage': 0.4495798319327731},
+        {'name': '1.0', 'count': 131, 'percentage': 0.5504201680672269},
     ],
     'class_metrics_prediction': [
-        {'name': '0.0', 'count': 105, 'percentage': 44.11764705882353},
-        {'name': '1.0', 'count': 133, 'percentage': 55.88235294117647},
+        {'name': '0.0', 'count': 105, 'percentage': 0.4411764705882353},
+        {'name': '1.0', 'count': 133, 'percentage': 0.5588235294117647},
     ],
     'feature_metrics': [
         {
@@ -489,11 +489,11 @@ test_calculation_complete_dq_res = {
     'n_observations': 7,
     'class_metrics': [
         {'name': '0.0', 'count': 0, 'percentage': 0.0},
-        {'name': '1.0', 'count': 7, 'percentage': 100.0},
+        {'name': '1.0', 'count': 7, 'percentage': 1.0},
     ],
     'class_metrics_prediction': [
         {'name': '0.0', 'count': 0, 'percentage': 0.0},
-        {'name': '1.0', 'count': 7, 'percentage': 100.0},
+        {'name': '1.0', 'count': 7, 'percentage': 1.0},
     ],
     'feature_metrics': [
         {
@@ -594,12 +594,12 @@ test_calculation_easy_dataset_stats_res = {
 test_calculation_easy_dataset_dq_res = {
     'n_observations': 7,
     'class_metrics': [
-        {'name': '0.0', 'count': 1, 'percentage': 14.285714285714285},
-        {'name': '1.0', 'count': 6, 'percentage': 85.71428571428571},
+        {'name': '0.0', 'count': 1, 'percentage': 0.14285714285714285},
+        {'name': '1.0', 'count': 6, 'percentage': 0.8571428571428571},
     ],
     'class_metrics_prediction': [
-        {'name': '0.0', 'count': 1, 'percentage': 14.285714285714285},
-        {'name': '1.0', 'count': 6, 'percentage': 85.71428571428571},
+        {'name': '0.0', 'count': 1, 'percentage': 0.14285714285714285},
+        {'name': '1.0', 'count': 6, 'percentage': 0.8571428571428571},
     ],
     'feature_metrics': [
         {
@@ -700,12 +700,12 @@ test_calculation_dataset_cat_missing_stats_res = {
 test_calculation_dataset_cat_missing_dq_res = {
     'n_observations': 10,
     'class_metrics': [
-        {'name': '0.0', 'count': 4, 'percentage': 40.0},
-        {'name': '1.0', 'count': 6, 'percentage': 60.0},
+        {'name': '0.0', 'count': 4, 'percentage': 0.4},
+        {'name': '1.0', 'count': 6, 'percentage': 0.6},
     ],
     'class_metrics_prediction': [
-        {'name': '0.0', 'count': 5, 'percentage': 50.0},
-        {'name': '1.0', 'count': 5, 'percentage': 50.0},
+        {'name': '0.0', 'count': 5, 'percentage': 0.5},
+        {'name': '1.0', 'count': 5, 'percentage': 0.5},
     ],
     'feature_metrics': [
         {
@@ -827,12 +827,12 @@ test_calculation_dataset_with_datetime_stats_res = {
 test_calculation_dataset_with_datetime_dq_res = {
     'n_observations': 10,
     'class_metrics': [
-        {'name': '0.0', 'count': 4, 'percentage': 40.0},
-        {'name': '1.0', 'count': 6, 'percentage': 60.0},
+        {'name': '0.0', 'count': 4, 'percentage': 0.4},
+        {'name': '1.0', 'count': 6, 'percentage': 0.6},
     ],
     'class_metrics_prediction': [
-        {'name': '0.0', 'count': 5, 'percentage': 50.0},
-        {'name': '1.0', 'count': 5, 'percentage': 50.0},
+        {'name': '0.0', 'count': 5, 'percentage': 0.5},
+        {'name': '1.0', 'count': 5, 'percentage': 0.5},
     ],
     'feature_metrics': [
         {
@@ -954,12 +954,12 @@ test_calculation_enhanced_data_stats_res = {
 test_calculation_enhanced_data_dq_res = {
     'n_observations': 30000,
     'class_metrics': [
-        {'name': '0.0', 'count': 15038, 'percentage': 50.126666666666665},
-        {'name': '1.0', 'count': 14962, 'percentage': 49.87333333333333},
+        {'name': '0.0', 'count': 15038, 'percentage': 0.5012666666666666},
+        {'name': '1.0', 'count': 14962, 'percentage': 0.4987333333333333},
     ],
     'class_metrics_prediction': [
-        {'name': '0.0', 'count': 33, 'percentage': 0.11},
-        {'name': '1.0', 'count': 29967, 'percentage': 99.89},
+        {'name': '0.0', 'count': 33, 'percentage': 0.0011},
+        {'name': '1.0', 'count': 29967, 'percentage': 0.9989},
     ],
     'feature_metrics': [
         {
@@ -1444,12 +1444,12 @@ test_calculation_dataset_bool_missing_stats_res = {
 test_calculation_dataset_bool_missing_dq_res = {
     'n_observations': 10,
     'class_metrics': [
-        {'name': '0.0', 'count': 4, 'percentage': 40.0},
-        {'name': '1.0', 'count': 6, 'percentage': 60.0},
+        {'name': '0.0', 'count': 4, 'percentage': 0.4},
+        {'name': '1.0', 'count': 6, 'percentage': 0.6},
     ],
     'class_metrics_prediction': [
-        {'name': '0.0', 'count': 5, 'percentage': 50.0},
-        {'name': '1.0', 'count': 5, 'percentage': 50.0},
+        {'name': '0.0', 'count': 5, 'percentage': 0.5},
+        {'name': '1.0', 'count': 5, 'percentage': 0.5},
     ],
     'feature_metrics': [
         {
@@ -1593,12 +1593,12 @@ test_calculation_enhanced_data_hyphens_stats_res = {
 test_calculation_enhanced_data_hyphens_dq_res = {
     'n_observations': 30000,
     'class_metrics': [
-        {'name': '0.0', 'count': 15038, 'percentage': 50.126666666666665},
-        {'name': '1.0', 'count': 14962, 'percentage': 49.87333333333333},
+        {'name': '0.0', 'count': 15038, 'percentage': 0.5012666666666666},
+        {'name': '1.0', 'count': 14962, 'percentage': 0.4987333333333333},
     ],
     'class_metrics_prediction': [
-        {'name': '0.0', 'count': 33, 'percentage': 0.11},
-        {'name': '1.0', 'count': 29967, 'percentage': 99.89},
+        {'name': '0.0', 'count': 33, 'percentage': 0.0011},
+        {'name': '1.0', 'count': 29967, 'percentage': 0.9989},
     ],
     'feature_metrics': [
         {

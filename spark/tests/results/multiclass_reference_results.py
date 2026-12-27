@@ -13,16 +13,16 @@ test_calculation_dataset_target_int_stats_res = {
 test_calculation_dataset_target_int_dq_res = {
     'n_observations': 10,
     'class_metrics': [
-        {'name': '0', 'count': 3, 'percentage': 30.0},
-        {'name': '1', 'count': 3, 'percentage': 30.0},
-        {'name': '2', 'count': 3, 'percentage': 30.0},
-        {'name': '3', 'count': 1, 'percentage': 10.0},
+        {'name': '0', 'count': 3, 'percentage': 0.3},
+        {'name': '1', 'count': 3, 'percentage': 0.3},
+        {'name': '2', 'count': 3, 'percentage': 0.3},
+        {'name': '3', 'count': 1, 'percentage': 0.1},
     ],
     'class_metrics_prediction': [
-        {'name': '0', 'count': 2, 'percentage': 20.0},
-        {'name': '1', 'count': 4, 'percentage': 40.0},
-        {'name': '2', 'count': 2, 'percentage': 20.0},
-        {'name': '3', 'count': 2, 'percentage': 20.0},
+        {'name': '0', 'count': 2, 'percentage': 0.2},
+        {'name': '1', 'count': 4, 'percentage': 0.4},
+        {'name': '2', 'count': 2, 'percentage': 0.2},
+        {'name': '3', 'count': 2, 'percentage': 0.2},
     ],
     'feature_metrics': [
         {
@@ -183,16 +183,16 @@ test_calculation_dataset_target_string_stats_res = {
 test_calculation_dataset_target_string_dq_res = {
     'n_observations': 10,
     'class_metrics': [
-        {'name': 'HEALTHY', 'count': 3, 'percentage': 30.0},
-        {'name': 'ORPHAN', 'count': 1, 'percentage': 10.0},
-        {'name': 'UNHEALTHY', 'count': 3, 'percentage': 30.0},
-        {'name': 'UNKNOWN', 'count': 3, 'percentage': 30.0},
+        {'name': 'HEALTHY', 'count': 3, 'percentage': 0.3},
+        {'name': 'ORPHAN', 'count': 1, 'percentage': 0.1},
+        {'name': 'UNHEALTHY', 'count': 3, 'percentage': 0.3},
+        {'name': 'UNKNOWN', 'count': 3, 'percentage': 0.3},
     ],
     'class_metrics_prediction': [
-        {'name': 'HEALTHY', 'count': 4, 'percentage': 40.0},
-        {'name': 'ORPHAN', 'count': 2, 'percentage': 20.0},
-        {'name': 'UNHEALTHY', 'count': 2, 'percentage': 20.0},
-        {'name': 'UNKNOWN', 'count': 2, 'percentage': 20.0},
+        {'name': 'HEALTHY', 'count': 4, 'percentage': 0.4},
+        {'name': 'ORPHAN', 'count': 2, 'percentage': 0.2},
+        {'name': 'UNHEALTHY', 'count': 2, 'percentage': 0.2},
+        {'name': 'UNKNOWN', 'count': 2, 'percentage': 0.2},
     ],
     'feature_metrics': [
         {
@@ -353,16 +353,16 @@ test_calculation_dataset_perfect_classes_stats_res = {
 test_calculation_dataset_perfect_classes_dq_res = {
     'n_observations': 10,
     'class_metrics': [
-        {'name': 'HEALTHY', 'count': 4, 'percentage': 40.0},
-        {'name': 'ORPHAN', 'count': 2, 'percentage': 20.0},
-        {'name': 'UNHEALTHY', 'count': 2, 'percentage': 20.0},
-        {'name': 'UNKNOWN', 'count': 2, 'percentage': 20.0},
+        {'name': 'HEALTHY', 'count': 4, 'percentage': 0.4},
+        {'name': 'ORPHAN', 'count': 2, 'percentage': 0.2},
+        {'name': 'UNHEALTHY', 'count': 2, 'percentage': 0.2},
+        {'name': 'UNKNOWN', 'count': 2, 'percentage': 0.2},
     ],
     'class_metrics_prediction': [
-        {'name': 'HEALTHY', 'count': 4, 'percentage': 40.0},
-        {'name': 'ORPHAN', 'count': 2, 'percentage': 20.0},
-        {'name': 'UNHEALTHY', 'count': 2, 'percentage': 20.0},
-        {'name': 'UNKNOWN', 'count': 2, 'percentage': 20.0},
+        {'name': 'HEALTHY', 'count': 4, 'percentage': 0.4},
+        {'name': 'ORPHAN', 'count': 2, 'percentage': 0.2},
+        {'name': 'UNHEALTHY', 'count': 2, 'percentage': 0.2},
+        {'name': 'UNKNOWN', 'count': 2, 'percentage': 0.2},
     ],
     'feature_metrics': [
         {

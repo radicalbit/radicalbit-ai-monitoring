@@ -258,7 +258,7 @@ class DataQualityCalculator:
             .orderBy(class_column)
             .withColumn(
                 f'{prefix_id}_percentage',
-                (F.col(f'{prefix_id}_count') / dataframe_count) * 100,
+                F.col(f'{prefix_id}_count') / dataframe_count,
             )
             .toPandas()
             .set_index(class_column)

@@ -1,4 +1,4 @@
-import { TABLE_COLOR } from '@Container/models/Details/constants';
+import { TABLE_COLOR, formatClassSupport } from '@Container/models/Details/constants';
 import { numberFormatter } from '@Src/constants';
 
 export default [
@@ -101,6 +101,6 @@ export default [
     width: '10rem',
     onCell: () => ({ style: { background: TABLE_COLOR.REFERENCE_COLUMN } }),
     onHeaderCell: () => ({ style: { background: TABLE_COLOR.REFERENCE_COLUMN } }),
-    render: ({ support, supportPercent }) => `${numberFormatter().format(support)} (${numberFormatter().format(supportPercent)}%)`,
+    render: ({ support, supportPercent }) => formatClassSupport(support, supportPercent),
   },
 ];
